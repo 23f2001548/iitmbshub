@@ -66,7 +66,7 @@ Quick links to official IITM platforms:
 
 | Platform | Description | Link |
 |----------|-------------|------|
-| **PYQ Platform – Shine in Exams!** by Ashish Maurya | Collection of previous year questions and practice materials | [Visit](https://mauryahub.in/) |
+| **MauryaHub PYQ Platform** by Ashish Maurya | Collection of previous year questions and practice materials | [Visit](https://mauryahub.in/) |
 | **QuizPractice Space** by SALMANUL FARIS | Recommended for all your quizzes practice | [Visit](https://quizpractice.space/) |
 | **OPPE Practice** | Practice platform for OPPE | [Visit](https://oppe.rangalabs.cloud) |
 | **Quiz Space** | Past quiz, end term, and OPPE practice papers | [Visit](https://quizspacee.com/) |
