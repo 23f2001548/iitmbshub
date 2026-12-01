@@ -4,7 +4,7 @@ Your all-in-one companion for the **IIT Madras BS Degree** program. Access tools
 
 Built with **React + Vite + TailwindCSS**.
 
-> **Note:** Recently overhauled with a premium **Glassmorphism** aesthetic, featuring smooth gradients, dynamic micro-animations, and full dark-mode support.
+> **Note:** Redesigned around a distinctive **"The Index"** identity — an IIT Madras–crimson palette on a warm, graph-paper canvas, with a search-first experience. Press <kbd>Ctrl</kbd>+<kbd>K</kbd> (or <kbd>⌘</kbd>+<kbd>K</kbd>) anywhere to instantly search every link and tool. Full light/dark mode, and tuned for both desktop and mobile.
 
 ---
 
@@ -109,13 +109,35 @@ Quick links to official IITM platforms:
 
 ---
 
+## 🎨 Design & Experience
+
+- **"The Index" identity** — IIT Madras crimson on a warm paper canvas with a subtle graph-paper texture (no generic glassmorphism), carried by a custom **hub-node logo**.
+- **Command palette** — <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> (or <kbd>/</kbd>) fuzzy-searches all 50+ links and tools, with full keyboard navigation. Deep-linkable via `/?q=term`.
+- **Searchable directory** — a sticky section index on desktop and thumb-reachable search + category chips on mobile.
+- **Typography** — Bricolage Grotesque (display), Inter (UI), and JetBrains Mono (data).
+- **Light & dark mode** with system preference detection, plus reduced-motion and keyboard-focus support.
+
+---
+
+## 🔎 SEO & AEO
+
+- **Structured data (JSON-LD)** — `WebSite` + `SearchAction` (functional `/?q=` search box) and a `FAQPage` that answer engines read.
+- **Social cards** — Open Graph + Twitter meta with a generated 1200×630 share image (`public/og-image.png`, rebuilt via `node scripts/gen-images.mjs`).
+- **Per-route titles & descriptions**, a canonical URL, and an updated **`sitemap.xml`**.
+- **`robots.txt`** (welcoming AI crawlers) and an **`llms.txt`** describing the site for answer engines.
+- **PWA manifest** with maskable icons and Apple touch icon.
+
+---
+
 ## 🛠️ Tech Stack
 
 - **React 19** — UI Library
 - **Vite 8** — Build Tool & Dev Server
 - **TailwindCSS 4** — Utility-first CSS Framework
 - **React Router 7** — Client-side Routing
+- **Framer Motion** — Animation
 - **Lucide React** — Icon Library
+- **sharp** *(dev)* — Generates icon & social-card PNGs from SVG sources
 
 ---
 

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" fill="#B3122B"/>
+  <g transform="translate(50,50) scale(0.6) translate(-50,-50)">
+    <g stroke="#ffffff" stroke-width="7" stroke-linecap="round">
+      <line x1="50" y1="49" x2="50" y2="25"/>
+      <line x1="50" y1="49" x2="29" y2="68"/>
+      <line x1="50" y1="49" x2="71" y2="68"/>
+    </g>
+    <g fill="#ffffff">
+      <circle cx="50" cy="25" r="8"/>
+      <circle cx="29" cy="68" r="7"/>
+      <circle cx="71" cy="68" r="7"/>
+      <rect x="40" y="39" width="20" height="20" rx="6"/>
+    </g>
+  </g>
+</svg>

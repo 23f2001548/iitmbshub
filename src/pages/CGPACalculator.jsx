@@ -263,7 +263,7 @@ const CGPACalculator = () => {
           <div className="glass p-8 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl -mr-10 -mt-10" />
             <h1 className="text-4xl font-display font-black tracking-tight mb-2 text-foreground">
-              CGPA <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-sky-400">Calculator</span>
+              CGPA <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Calculator</span>
             </h1>
             <p className="text-base font-medium text-foreground/60">
               Mix & match — enter grades course-by-course <em>or</em> type CGPA directly, independently for each level.
@@ -564,7 +564,7 @@ const CGPACalculator = () => {
               <div className="text-center relative">
                 <div className="absolute inset-0 bg-primary/5 rounded-3xl blur-xl" />
                 <p className="text-xs font-bold uppercase text-foreground/50 tracking-widest mb-2 relative z-10">Total CGPA</p>
-                <div className="text-6xl font-display font-black text-transparent bg-clip-text bg-gradient-to-r from-primary to-sky-400 relative z-10">
+                <div className="text-6xl font-display font-black text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary relative z-10">
                   {calc.totalCGPA}
                 </div>
                 <div className="mt-4 flex items-center justify-center gap-2 relative z-10">
@@ -608,7 +608,7 @@ const CGPACalculator = () => {
                         <span className="text-foreground font-bold">{earned}/{target}</span>
                       </div>
                       <div className="w-full bg-slate-100 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                        <div className="bg-gradient-to-r from-primary to-sky-400 h-full rounded-full transition-all duration-500 ease-out"
+                        <div className="bg-gradient-to-r from-primary to-secondary h-full rounded-full transition-all duration-500 ease-out"
                           style={{ width: `${Math.min(100, (earned / target) * 100)}%` }} />
                       </div>
                     </div>
@@ -619,7 +619,7 @@ const CGPACalculator = () => {
                       <span className="text-foreground font-bold">{calc.earnedCR}/142</span>
                     </div>
                     <div className="w-full bg-slate-100 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
-                      <div className="bg-gradient-to-r from-primary to-sky-400 h-full rounded-full transition-all duration-500 ease-out"
+                      <div className="bg-gradient-to-r from-primary to-secondary h-full rounded-full transition-all duration-500 ease-out"
                         style={{ width: `${Math.min(100, (calc.earnedCR / 142) * 100)}%` }} />
                     </div>
                   </div>

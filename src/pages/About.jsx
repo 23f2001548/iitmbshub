@@ -13,7 +13,7 @@ const About = () => {
           <Info className="w-10 h-10" strokeWidth={2.5} />
         </div>
         <h1 className="font-display text-5xl md:text-7xl font-extrabold tracking-tight text-foreground mb-6">
-          About <br/> <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-sky-400">IITM BS Hub.</span>
+          About <br/> <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">IITM BS Hub.</span>
         </h1>
         <p className="font-sans text-lg text-foreground/70 font-bold uppercase tracking-widest">
           Built by students, for students.

@@ -93,7 +93,7 @@ const ImportantDocuments = () => {
           <FileText className="w-10 h-10" strokeWidth={2.5} />
         </div>
         <h1 className="font-display text-5xl md:text-6xl font-extrabold tracking-tight text-foreground mb-6">
-          Important <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-sky-400">Documents.</span>
+          Important <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Documents.</span>
         </h1>
         <p className="font-sans text-lg text-foreground/70 font-medium tracking-wide">
           Access essential academic resources, policies, handbooks, and official guides without the fluff.

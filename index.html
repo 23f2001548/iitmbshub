@@ -2,14 +2,118 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="IITM BS Hub - The unofficial student companion for the IIT Madras BS Degree program. Access portals, resources, grade predictors, and community links." />
-    <meta name="theme-color" content="#0047FF" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Primary -->
+    <title>IITM BS Hub — Every portal, tool & resource for the IITM BS degree</title>
+    <meta name="description" content="IITM BS Hub is a free, student-built index for the IIT Madras BS degree: search 50+ official portals, notes, PYQs and career links, plus built-in tools like a CGPA calculator, grade predictor, academic calendar and study room." />
+    <meta name="author" content="IITM BS Hub" />
+    <meta name="keywords" content="IITM BS, IIT Madras BS, BS Data Science, IITM BS degree, CGPA calculator, grade predictor, OPPE, PYQ, IITM dashboard, discourse, placements, GATE DA" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://iitm-bs-hub.vercel.app/" />
+
+    <!-- Icons & theme -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#B3122B" />
+    <meta name="application-name" content="IITM BS Hub" />
+    <meta name="apple-mobile-web-app-title" content="IITM BS Hub" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="IITM BS Hub" />
+    <meta property="og:title" content="IITM BS Hub — Every portal, tool & resource, one search" />
+    <meta property="og:description" content="A free, student-built index for the IIT Madras BS degree. Search every portal, note, PYQ and tool — press ⌘K to find anything instantly." />
+    <meta property="og:url" content="https://iitm-bs-hub.vercel.app/" />
+    <meta property="og:image" content="https://iitm-bs-hub.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="IITM BS Hub — the index for your IIT Madras BS degree" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="IITM BS Hub — Every portal, tool & resource, one search" />
+    <meta name="twitter:description" content="A free, student-built index for the IIT Madras BS degree. Press ⌘K to search every portal, note, PYQ and tool instantly." />
+    <meta name="twitter:image" content="https://iitm-bs-hub.vercel.app/og-image.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <meta name="google-site-verification" content="5YXM29AtkUhL1_4n5Y2VXIcFXLpsZSCfOEpKVnT7-ig" />
-    <title>IITM BS Hub</title>
+
+    <!-- Structured data: site + search box (SEO) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "IITM BS Hub",
+      "alternateName": "IIT Madras BS Hub",
+      "url": "https://iitm-bs-hub.vercel.app/",
+      "description": "A free, unofficial, student-built index of portals, tools and resources for the IIT Madras BS degree.",
+      "inLanguage": "en",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://iitm-bs-hub.vercel.app/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- Structured data: FAQ (AEO — answer engines read this) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is IITM BS Hub?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "IITM BS Hub is a free, student-built directory that gathers every official portal, tool and community resource for the IIT Madras BS in Data Science and Applications into one searchable place."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is IITM BS Hub official or affiliated with IIT Madras?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. IITM BS Hub is an independent, student-run project. It is not affiliated with, endorsed by, or an official platform of IIT Madras."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What tools does IITM BS Hub offer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It includes a CGPA calculator, a grade predictor, an academic calendar, a virtual study room and an important-documents hub, alongside 50+ curated links to portals, notes, PYQs, careers and YouTube channels."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I search IITM BS Hub?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Press Ctrl+K (or Cmd+K on Mac) anywhere on the site, or use the search bar on the home page, to instantly search across every link and tool."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is IITM BS Hub free to use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. IITM BS Hub is completely free and built for the IIT Madras BS student community."
+          }
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
     <div id="root"></div>

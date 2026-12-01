@@ -1,0 +1,28 @@
+# IITM BS Hub
+
+> A free, unofficial, student-built index for the IIT Madras BS in Data Science and Applications degree. It gathers every official portal, study resource, past-year paper and career link into one searchable place, and adds built-in tools. It is not affiliated with or endorsed by IIT Madras.
+
+Key facts:
+- Audience: students of the IIT Madras BS (Data Science and Applications) online degree.
+- What it does: a searchable directory of 50+ links plus original tools. Press Ctrl+K (or Cmd+K) to search everything instantly.
+- Cost: completely free.
+- Official status: independent and student-run; NOT an official IIT Madras website.
+- Site: https://iitm-bs-hub.vercel.app/
+
+## Built-in tools
+- [CGPA Calculator](https://iitm-bs-hub.vercel.app/cgpa-calculator): calculate CGPA level-by-level (Foundation, Diploma, Degree), by grades or direct entry, matching the official grade-card structure.
+- [Grade Predictor](https://iitm-bs-hub.vercel.app/grade-predictor): estimate final grades and the end-term marks needed for each target grade.
+- [Academic Calendar](https://iitm-bs-hub.vercel.app/calendar): current-term dates for quizzes, exams and deadlines.
+- [Virtual Study Room](https://iitm-bs-hub.vercel.app/study-room): video co-working space to study with other students.
+- [Important Documents](https://iitm-bs-hub.vercel.app/documents): handbooks, grading schemes and policies.
+
+## Directory sections
+- Essential Portals: official IITM portals (Dashboard, Discourse, Score Checker, OPPE portal, Support, Course Planner).
+- Resources & Notes: community notes, books, syllabi and link libraries.
+- PYQs & Mock Tests: past-year papers and OPPE/quiz practice platforms.
+- Careers & Higher Studies: placements, GATE DA, apprenticeship and MS-upgrade guidance.
+- Channels to Subscribe: YouTube creators who teach the degree.
+
+## About
+- Maintainer: a student of the IIT Madras BS degree.
+- Contributions: new resources and tools are welcome via the project's GitHub.
