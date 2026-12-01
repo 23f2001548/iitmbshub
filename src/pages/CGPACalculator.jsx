@@ -5,6 +5,7 @@ import {
   ChevronDown, Award, GitBranch, CheckCircle2, ClipboardList
 } from 'lucide-react';
 import { COURSES, COURSE_LEVELS, calculateCGPA } from '../utils/cgpaCourses';
+import PageHeader from '../components/PageHeader';
 
 const GRADES = ['S', 'A', 'B', 'C', 'D', 'E', 'U', 'P', 'F', 'W', 'I', '-'];
 
@@ -260,15 +261,12 @@ const CGPACalculator = () => {
         <div className="flex-1 space-y-6">
 
           {/* Hero */}
-          <div className="glass p-8 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl -mr-10 -mt-10" />
-            <h1 className="text-4xl font-display font-black tracking-tight mb-2 text-foreground">
-              CGPA <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Calculator</span>
-            </h1>
-            <p className="text-base font-medium text-foreground/60">
-              Mix & match — enter grades course-by-course <em>or</em> type CGPA directly, independently for each level.
-            </p>
-          </div>
+          <PageHeader
+            icon={Calculator}
+            title="CGPA"
+            highlight="Calculator"
+            description={<>Mix &amp; match — enter grades course-by-course <em>or</em> type CGPA directly, independently for each level.</>}
+          />
 
           {/* Warnings */}
           <AnimatePresence>
