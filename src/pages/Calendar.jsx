@@ -143,7 +143,7 @@ const Calendar = () => {
           <CalendarDays className="w-8 h-8" strokeWidth={2.5} />
         </div>
         <h1 className="font-display text-5xl md:text-6xl font-extrabold tracking-tight text-foreground mb-6">
-          Academic <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-sky-400">Calendar.</span>
+          Academic <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Calendar.</span>
         </h1>
         <p className="font-sans text-lg text-foreground/70 font-medium tracking-wide">
           Comprehensive schedules, precisely mapped.

@@ -122,7 +122,7 @@ const GradePredictor = () => {
           <Calculator className="w-8 h-8" strokeWidth={2.5} />
         </div>
         <h1 className="font-display text-5xl md:text-6xl font-extrabold tracking-tight text-foreground mb-6">
-          Grade <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-sky-400">Predictor</span>
+          Grade <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Predictor</span>
         </h1>
         <p className="font-sans text-lg text-foreground/70 font-medium leading-relaxed">
           Forecast your final course grade by experimenting with different score scenarios. No magic, just math.
