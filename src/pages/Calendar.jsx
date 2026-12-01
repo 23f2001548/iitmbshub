@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { CalendarDays, CheckCircle2, Info, Edit3, ClipboardList, ChevronRight } from 'lucide-react';
+import PageHeader from '../components/PageHeader';
 
 const sep2026Data = {
   qualifier: [
@@ -134,24 +135,16 @@ const Calendar = () => {
     <div className="max-w-[1400px] mx-auto px-4 py-16 sm:px-6 lg:px-8 space-y-16 min-h-screen relative z-10">
       
       {/* Header */}
-      <motion.div 
-        initial={{ y: 20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        className="text-center max-w-3xl mx-auto flex flex-col items-center"
-      >
-        <div className="inline-flex items-center justify-center p-4 bg-primary/10 text-primary rounded-2xl mb-6 shadow-inner">
-          <CalendarDays className="w-8 h-8" strokeWidth={2.5} />
-        </div>
-        <h1 className="font-display text-5xl md:text-6xl font-extrabold tracking-tight text-foreground mb-6">
-          Academic <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Calendar.</span>
-        </h1>
-        <p className="font-sans text-lg text-foreground/70 font-medium tracking-wide">
-          Comprehensive schedules, precisely mapped.
-        </p>
-      </motion.div>
+      <PageHeader
+        icon={CalendarDays}
+        title="Academic"
+        highlight="Calendar"
+        description="Comprehensive schedules, precisely mapped."
+        className="mb-0"
+      />
 
       {/* Tabs */}
-      <div className="flex justify-center flex-wrap gap-3">
+      <div className="flex flex-wrap gap-3">
         {tabs.map(tab => (
           <button
             key={tab.id}

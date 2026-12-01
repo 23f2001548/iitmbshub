@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Calculator, Award, BookOpen, Sparkles } from 'lucide-react';
 import { coursesConfig, getLetterGrade } from '../utils/gradingLogic';
+import PageHeader from '../components/PageHeader';
 
 const gradeColors = {
   S: 'bg-gradient-to-br from-emerald-400 to-emerald-600 text-white shadow-emerald-500/20 border-emerald-500/20',
@@ -113,21 +114,12 @@ const GradePredictor = () => {
 
   return (
     <div className="max-w-[1400px] mx-auto px-4 py-16 sm:px-6 lg:px-8 min-h-screen relative z-10">
-      <motion.div 
-        initial={{ y: 20, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        className="mb-16 text-center max-w-3xl mx-auto flex flex-col items-center"
-      >
-        <div className="inline-flex items-center justify-center p-4 bg-primary/10 rounded-2xl text-primary mb-6 shadow-inner">
-          <Calculator className="w-8 h-8" strokeWidth={2.5} />
-        </div>
-        <h1 className="font-display text-5xl md:text-6xl font-extrabold tracking-tight text-foreground mb-6">
-          Grade <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Predictor</span>
-        </h1>
-        <p className="font-sans text-lg text-foreground/70 font-medium leading-relaxed">
-          Forecast your final course grade by experimenting with different score scenarios. No magic, just math.
-        </p>
-      </motion.div>
+      <PageHeader
+        icon={Calculator}
+        title="Grade"
+        highlight="Predictor"
+        description="Forecast your final course grade by experimenting with different score scenarios. No magic, just math."
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         
@@ -198,7 +190,7 @@ const GradePredictor = () => {
             className="glass p-8"
           >
             <h2 className="font-display text-xl font-bold text-foreground mb-8 flex items-center gap-3">
-              <div className="p-2 bg-sky-500/10 rounded-lg text-sky-500">
+              <div className="p-2 bg-primary/10 rounded-lg text-primary">
                 <Sparkles className="w-5 h-5" />
               </div>
               Enter Scores

@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -5,15 +6,24 @@ import CommandPalette from './components/CommandPalette';
 import RouteSeo from './components/RouteSeo';
 import { SearchProvider } from './context/SearchContext';
 import Home from './pages/Home';
-import Calendar from './pages/Calendar';
-import GradePredictor from './pages/GradePredictor';
-import CGPACalculator from './pages/CGPACalculator';
-import ImportantDocuments from './pages/ImportantDocuments';
-import About from './pages/About';
-import PrivacyPolicy from './pages/PrivacyPolicy';
-import TermsAndConditions from './pages/TermsAndConditions';
-import StudyRoom from './pages/StudyRoom';
 import { Analytics } from "@vercel/analytics/react";
+
+// Code-split: the landing page loads eagerly; tool/content pages load on demand.
+const Calendar = lazy(() => import('./pages/Calendar'));
+const GradePredictor = lazy(() => import('./pages/GradePredictor'));
+const CGPACalculator = lazy(() => import('./pages/CGPACalculator'));
+const ImportantDocuments = lazy(() => import('./pages/ImportantDocuments'));
+const About = lazy(() => import('./pages/About'));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
+const TermsAndConditions = lazy(() => import('./pages/TermsAndConditions'));
+const StudyRoom = lazy(() => import('./pages/StudyRoom'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+
+const RouteFallback = () => (
+  <div className="min-h-[60vh] grid place-items-center" aria-busy="true" aria-label="Loading">
+    <div className="w-8 h-8 rounded-full border-2 border-border border-t-primary animate-spin" />
+  </div>
+);
 
 function App() {
   return (
@@ -27,17 +37,20 @@ function App() {
           <div className="relative z-10 flex flex-col min-h-screen w-full">
             <Navbar />
             <main className="flex-grow w-full relative">
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/calendar" element={<Calendar />} />
-                <Route path="/grade-predictor" element={<GradePredictor />} />
-                <Route path="/cgpa-calculator" element={<CGPACalculator />} />
-                <Route path="/documents" element={<ImportantDocuments />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-                <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
-                <Route path="/study-room" element={<StudyRoom />} />
-              </Routes>
+              <Suspense fallback={<RouteFallback />}>
+                <Routes>
+                  <Route path="/" element={<Home />} />
+                  <Route path="/calendar" element={<Calendar />} />
+                  <Route path="/grade-predictor" element={<GradePredictor />} />
+                  <Route path="/cgpa-calculator" element={<CGPACalculator />} />
+                  <Route path="/documents" element={<ImportantDocuments />} />
+                  <Route path="/about" element={<About />} />
+                  <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                  <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+                  <Route path="/study-room" element={<StudyRoom />} />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </Suspense>
             </main>
             <Footer />
           </div>

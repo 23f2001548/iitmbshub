@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { FileText, ExternalLink, ShieldAlert, Award, HelpCircle, Archive, BookOpen, Briefcase, GraduationCap } from 'lucide-react';
+import PageHeader from '../components/PageHeader';
 
 const documents = [
   {
@@ -14,7 +15,7 @@ const documents = [
     description: 'The comprehensive student handbook for rules, guidelines, and non-negotiable academic info.',
     url: 'https://docs.google.com/document/u/1/d/e/2PACX-1vRxGnnDCVAO3KX2CGtMIcJQuDrAasVk2JHbDxkjsGrTP5ShhZK8N6ZSPX89lexKx86QPAUswSzGLsOA/pub?urp=gmail_link#h.r8u12s2fi3t',
     icon: BookOpen,
-    accent: 'bg-sky-500/5 group-hover:bg-sky-500/10',
+    accent: 'bg-primary/5 group-hover:bg-primary/10',
   },
   {
     title: 'Course Booklet',
@@ -42,14 +43,14 @@ const documents = [
     description: 'Archive of official degree announcements, circulars, certificates, and course resources.',
     url: 'https://study.iitm.ac.in/ds/archive.html',
     icon: Archive,
-    accent: 'bg-purple-500/5 group-hover:bg-purple-500/10',
+    accent: 'bg-primary/5 group-hover:bg-primary/10',
   },
   {
     title: 'How to Apply for Documents',
     description: 'Guide on requesting formal certificates, bonafide letters, transcripts, and credentials.',
     url: 'https://docs.google.com/document/u/1/d/e/2PACX-1vQnn2cFan5BqTTAByCoqtue-0XSmFXQPT91bADDL_i33tHMh8C0ZJepvFBwze4E5zJbGiBMdQa59VeT/pub',
     icon: Award,
-    accent: 'bg-blue-500/5 group-hover:bg-blue-500/10',
+    accent: 'bg-primary/5 group-hover:bg-primary/10',
   },
   {
     title: 'How to Raise a Support Ticket',
@@ -63,7 +64,7 @@ const documents = [
     description: 'Official rules, eligibility requirements, and code of conduct for campus placement support.',
     url: 'https://docs.google.com/document/d/e/2PACX-1vRGX3FY8zu6F1QxjwBQjdFrb9DvxXWedfv1PHHAhgyXqkZ9D-EbGB4VuNSSv_NHpA/pub',
     icon: Briefcase,
-    accent: 'bg-indigo-500/5 group-hover:bg-indigo-500/10',
+    accent: 'bg-primary/5 group-hover:bg-primary/10',
   },
   {
     title: 'Apprenticeship Programme',
@@ -83,24 +84,15 @@ const documents = [
 
 const ImportantDocuments = () => {
   return (
-    <div className="max-w-[1400px] mx-auto px-4 py-20 sm:px-6 lg:px-8 min-h-screen flex flex-col items-center justify-center relative z-10">
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-center mb-16 max-w-3xl mx-auto flex flex-col items-center"
-      >
-        <div className="inline-flex items-center justify-center p-4 bg-primary/10 text-primary rounded-2xl mb-6 shadow-inner">
-          <FileText className="w-10 h-10" strokeWidth={2.5} />
-        </div>
-        <h1 className="font-display text-5xl md:text-6xl font-extrabold tracking-tight text-foreground mb-6">
-          Important <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Documents.</span>
-        </h1>
-        <p className="font-sans text-lg text-foreground/70 font-medium tracking-wide">
-          Access essential academic resources, policies, handbooks, and official guides without the fluff.
-        </p>
-      </motion.div>
+    <div className="max-w-[1400px] mx-auto px-4 py-16 sm:px-6 lg:px-8 min-h-screen relative z-10">
+      <PageHeader
+        icon={FileText}
+        title="Important"
+        highlight="Documents"
+        description="Access essential academic resources, policies, handbooks, and official guides without the fluff."
+      />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-6xl">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {documents.map((doc, idx) => {
           const Icon = doc.icon;
           return (

@@ -48,7 +48,6 @@ const About = () => {
           transition={{ delay: 0.2 }}
           className="glass !bg-primary/5 !border-primary/20 p-8 sm:p-12 relative overflow-hidden"
         >
-          <div className="absolute bottom-0 right-0 w-48 h-48 bg-sky-500/10 rounded-full blur-3xl -mr-20 -mb-20" />
           <div className="flex items-center gap-6 mb-8 relative z-10">
             <div className="p-4 bg-white/80 dark:bg-slate-800/80 text-primary rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700">
               <Code2 className="w-8 h-8" strokeWidth={2.5} />
