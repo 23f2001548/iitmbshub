@@ -70,6 +70,7 @@ export const sections = [
     title: 'PYQs & Mock Tests',
     blurb: 'Past papers and practice before every exam.',
     items: [
+      { name: 'Software Testing Quiz 2 PYQs', description: 'Interactive SE Quiz 2 practice: 4 past papers with instant feedback and full solutions.', icon: ClipboardCheck, url: '/exams/se-quiz2.html' },
       { name: 'MauryaHub PYQ Platform', description: 'Collection of previous year questions and practice materials.', icon: FileText, url: 'https://mauryahub.in/' },
       { name: 'IITM Code Vistara', description: 'IITM PYQ practice for IIT Madras BS.', icon: FileText, url: 'https://iitmcodevistara.com/' },
       { name: 'QuizPractice Space', description: 'Recommended for all your quiz practice.', icon: ClipboardCheck, url: 'https://quizpractice.space/' },
