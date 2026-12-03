@@ -6,6 +6,11 @@
 <title>Software Testing Quiz 2 PYQ Practice — IITM BS Hub</title>
 <meta name="description" content="Practice IITM BS Software Testing Quiz 2 past papers with instant feedback and a full solution for every option.">
 <link rel="canonical" href="https://iitm-bs-hub.vercel.app/exams/se-quiz2.html">
+<script>
+(function(){var t=null;try{t=localStorage.getItem('iitmbshub-theme');}catch(e){}
+if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+document.documentElement.setAttribute('data-theme',t);})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -112,6 +117,7 @@ svg.g .dn{font:12px ui-monospace,Menlo,monospace;text-anchor:middle;fill:var(--m
    <select id="fT" aria-label="Topic"></select>
    <select id="fS" aria-label="Show"><option value="all">All questions</option><option value="un">Not attempted</option><option value="wrong">Got wrong</option><option value="mk">Marked for review</option><option value="disp">Disputed keys</option></select>
    <button class="btn" id="rst">Reset progress</button>
+   <button class="btn" id="thm" aria-label="Toggle light and dark mode"></button>
   </div>
  </div>
 </header>
@@ -239,6 +245,10 @@ document.addEventListener('keydown',e=>{
 });
 $('sub').textContent='Attempt each question, get instant feedback, and see why every option is right or wrong. '+D.qs.length+' questions from '+D.papers.length+' papers, oldest → latest.';
 render();
+const thm=$('thm'),setThm=t=>{document.documentElement.setAttribute('data-theme',t);thm.textContent=t==='dark'?'☀ Light mode':'☾ Dark mode';try{localStorage.setItem('iitmbshub-theme',t);}catch(e){}};
+setThm(document.documentElement.getAttribute('data-theme'));
+thm.onclick=()=>setThm(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+addEventListener('storage',e=>{if(e.key==='iitmbshub-theme'&&(e.newValue==='dark'||e.newValue==='light'))setThm(e.newValue);});
 }
 </script>
 </body>
