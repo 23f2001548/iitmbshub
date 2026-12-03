@@ -70,7 +70,7 @@ export const sections = [
     title: 'PYQs & Mock Tests',
     blurb: 'Past papers and practice before every exam.',
     items: [
-      { name: 'Software Testing Quiz 2 PYQs', description: 'Interactive SE Quiz 2 practice: 4 past papers with instant feedback and full solutions.', icon: ClipboardCheck, url: '/exams/se-quiz2.html' },
+      { name: 'Software Testing Quiz 2 PYQs', description: 'Interactive ST Quiz 2 practice: 4 past papers with instant feedback and full solutions.', icon: ClipboardCheck, url: '/exams/se-quiz2.html' },
       { name: 'Strategies for Professional Growth Quiz 2 PYQs', description: 'Interactive SPG Quiz 2 practice: MCQs with instant feedback, plus subjective questions with model answers.', icon: ClipboardCheck, url: '/exams/spg-quiz2.html' },
       { name: 'Software Engineering PYQs', description: 'Interactive SE practice: 4 past papers with instant feedback, topic filters and an explanation for every option.', icon: ClipboardCheck, url: '/exams/se-pyq.html' },
       { name: 'MauryaHub PYQ Platform', description: 'Collection of previous year questions and practice materials.', icon: FileText, url: 'https://mauryahub.in/' },
