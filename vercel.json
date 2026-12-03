@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/exams/se-quiz2.html",
+      "destination": "/exams/st-quiz2.html",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "sanskari.vercel.app" }],
       "destination": "https://iitm-bs-hub.vercel.app/:path*",
