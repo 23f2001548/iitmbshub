@@ -73,6 +73,7 @@ export const sections = [
       { name: 'Software Testing Quiz 2 PYQs', description: 'Interactive ST Quiz 2 practice: 4 past papers with instant feedback and full solutions.', icon: ClipboardCheck, url: '/exams/st-quiz2.html' },
       { name: 'Strategies for Professional Growth Quiz 2 PYQs', description: 'Interactive SPG Quiz 2 practice: MCQs with instant feedback, plus subjective questions with model answers.', icon: ClipboardCheck, url: '/exams/spg-quiz2.html' },
       { name: 'Software Engineering Quiz 2 PYQs', description: 'Interactive SE Quiz 2 practice: 4 past papers with instant feedback, topic filters and an explanation for every option.', icon: ClipboardCheck, url: '/exams/se-pyq.html' },
+      { name: 'Deep Learning Quiz 2 PYQs', description: 'Interactive DL Quiz 2 practice: MCQs and numericals from 4 past papers, with step-by-step solutions and exam shortcuts.', icon: ClipboardCheck, url: '/exams/dl-quiz2.html' },
       { name: 'MauryaHub PYQ Platform', description: 'Collection of previous year questions and practice materials.', icon: FileText, url: 'https://mauryahub.in/' },
       { name: 'IITM Code Vistara', description: 'IITM PYQ practice for IIT Madras BS.', icon: FileText, url: 'https://iitmcodevistara.com/' },
       { name: 'QuizPractice Space', description: 'Recommended for all your quiz practice.', icon: ClipboardCheck, url: 'https://quizpractice.space/' },
