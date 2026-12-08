@@ -7,6 +7,7 @@ import RouteSeo from './components/RouteSeo';
 import { SearchProvider } from './context/SearchContext';
 import Home from './pages/Home';
 import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 
 // Code-split: the landing page loads eagerly; tool/content pages load on demand.
 const Calendar = lazy(() => import('./pages/Calendar'));
@@ -59,6 +60,7 @@ function App() {
         </div>
       </SearchProvider>
       <Analytics />
+      <SpeedInsights />
     </Router>
   );
 }
