@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import CommandPalette from './components/CommandPalette';
+import ExamCountdown from './components/ExamCountdown';
 import RouteSeo from './components/RouteSeo';
 import { SearchProvider } from './context/SearchContext';
 import Home from './pages/Home';
@@ -56,6 +57,7 @@ function App() {
             <Footer />
           </div>
 
+          <ExamCountdown />
           <CommandPalette />
         </div>
       </SearchProvider>
