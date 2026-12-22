@@ -93,6 +93,7 @@ const Home = () => {
   }, []);
 
   const quickStart = [
+    allLinks.find((l) => l.name === 'NPTEL Courses'),
     allLinks.find((l) => l.name === 'IITM Dashboard'),
     allLinks.find((l) => l.name === 'IITM Discourse'),
     allLinks.find((l) => l.name === 'Grade Predictor'),

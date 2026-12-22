@@ -2,7 +2,7 @@ import {
   Calculator, FileText, Info, LayoutDashboard, MessageSquare, Headset,
   BarChart, ClipboardCheck, Users, CalendarDays, BookOpen,
   Video, GraduationCap, Globe, FileCheck, Library,
-  MessageCircle, Briefcase, ShieldAlert,
+  MessageCircle, Briefcase, ShieldAlert, Award,
 } from 'lucide-react';
 
 /*
@@ -17,6 +17,7 @@ export const sections = [
     title: 'Essential Portals',
     blurb: 'The official doors into the degree.',
     items: [
+      { name: 'NPTEL Courses', description: 'Jan–Apr 2027 enrolment: SWAYAM course lists, joining steps, fees and credit transfer rules.', icon: Award, path: '/nptel' },
       { name: 'Official BS Website', description: "The degree program's official home portal and announcements.", icon: Globe, url: 'https://study.iitm.ac.in/ds/' },
       { name: 'IITM Dashboard', description: 'Official student dashboard for courses and grades.', icon: LayoutDashboard, url: 'https://app.onlinedegree.iitm.ac.in/' },
       { name: 'IITM Discourse', description: 'Community forum for queries, doubts, and student discussions.', icon: MessageSquare, url: 'https://discourse.onlinedegree.iitm.ac.in/' },

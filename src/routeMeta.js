@@ -28,6 +28,10 @@ export const routeMeta = {
     title: 'Virtual Study Room — IITM BS Hub',
     description: 'Join a virtual co-working study room and focus alongside other IIT Madras BS students over video.',
   },
+  '/nptel': {
+    title: 'NPTEL Courses Jan–Apr 2027 — IITM BS Hub',
+    description: 'How IITM BS students earn credits through SWAYAM NPTEL courses: course lists, joining form details, exam and credit transfer fees for Jan–Apr 2027.',
+  },
   '/about': {
     title: 'About — IITM BS Hub',
     description: 'What IITM BS Hub is, who builds it, and how you can contribute resources for the IIT Madras BS community.',

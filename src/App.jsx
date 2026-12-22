@@ -19,6 +19,7 @@ const About = lazy(() => import('./pages/About'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const TermsAndConditions = lazy(() => import('./pages/TermsAndConditions'));
 const StudyRoom = lazy(() => import('./pages/StudyRoom'));
+const Nptel = lazy(() => import('./pages/Nptel'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 const RouteFallback = () => (
@@ -50,6 +51,7 @@ function App() {
                   <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                   <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
                   <Route path="/study-room" element={<StudyRoom />} />
+                  <Route path="/nptel" element={<Nptel />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </Suspense>
