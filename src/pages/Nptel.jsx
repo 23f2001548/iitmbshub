@@ -37,7 +37,7 @@ const formValues = [
   ['Profession', 'Student'],
   ['Part of a SWAYAM Local Chapter?', 'Yes. Without this your participation cannot be tracked'],
   ['State', 'Tamil Nadu, even if you live elsewhere. You can pick a different exam city later'],
-  ['College Name', 'IITM BSc Degree Program'],
+  ['College Name', 'IITM BSc Degree Program, Chennai, TAMIL NADU'],
 ];
 
 const steps = [
@@ -146,6 +146,22 @@ const Nptel = () => (
             </div>
           ))}
         </dl>
+        <figure className="mt-5">
+          {/* White backing in both themes: the screenshot itself is white. */}
+          <External href="/nptel-joining-form.png" className="block rounded-[14px] border border-border bg-white p-3 sm:p-5">
+            <img
+              src="/nptel-joining-form.png"
+              alt="NPTEL joining form filled in: Part of a SWAYAM local chapter is Yes, State is Tamil Nadu, College/School Name is IITM BSc Degree Program, Chennai, TAMIL NADU."
+              width="1075"
+              height="537"
+              loading="lazy"
+              className="w-full h-auto"
+            />
+          </External>
+          <figcaption className="mt-2 text-sm text-muted">
+            How these three fields look on the form. Tap the picture to see it full size.
+          </figcaption>
+        </figure>
       </section>
 
       <section>
