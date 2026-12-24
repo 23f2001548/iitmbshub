@@ -51,6 +51,7 @@ export const sections = [
     title: 'Resources & Notes',
     blurb: 'Community-kept notes, books, and link libraries.',
     items: [
+      { name: 'Learn FastAPI', description: '24 beginner lessons in English and Hinglish, with examples, exercises and mini projects.', icon: BookOpen, url: '/learn/fastapi.html' },
       { name: 'AceGrade by OG Leaders', description: 'Your companion in BS Degree. For Foundation and Diploma.', icon: BookOpen, url: 'https://www.acegrade.in/notes' },
       { name: 'Maurya Hub', description: 'General resources for IITM BS Degree. Diploma and Degree.', icon: FileText, url: 'https://mauryahub.onrender.com/resources' },
       { name: 'Courses by Maurya Hub', description: 'Courses taught by legends of the BS degree.', icon: Users, url: 'https://mauryahub.onrender.com/dashboard' },
