@@ -34,7 +34,7 @@ export const routeMeta = {
   },
   '/learn': {
     title: 'Learn — IITM BS Hub',
-    description: 'Self-paced tracks: a beginner FastAPI course, and notes for Software Engineering, Software Testing, Deep Learning and SPG, in English and Hinglish.',
+    description: 'Self-paced tracks: beginner courses on FastAPI, NLP, MCP, PyTorch, LangGraph and Deep Learning, and notes for Software Engineering, Software Testing, Deep Learning and SPG, in English and Hinglish.',
   },
   '/about': {
     title: 'About — IITM BS Hub',

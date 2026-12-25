@@ -34,7 +34,7 @@ export const sections = [
     title: 'Hub Tools',
     blurb: 'Built here — grade math, planning, study.',
     items: [
-      { name: 'Learn', description: 'Learning tracks: a FastAPI course, and Degree Notes for Software Engineering, Testing, Deep Learning and SPG.', icon: GraduationCap, path: '/learn' },
+      { name: 'Learn', description: 'Learning tracks: FastAPI, NLP, MCP, PyTorch, LangGraph and Deep Learning courses, and Degree Notes for Software Engineering, Testing, Deep Learning and SPG.', icon: GraduationCap, path: '/learn' },
       { name: 'Study Room', description: 'Join a virtual co-working space to study with other IITM BS students via video call.', icon: Video, path: '/study-room' },
       { name: 'Academic Calendar', description: 'View the detailed schedule for the current term and future plans.', icon: CalendarDays, path: '/calendar' },
       { name: 'Grade Predictor', description: 'Estimate your final grades based on current assignments and quiz scores.', icon: Calculator, path: '/grade-predictor' },
