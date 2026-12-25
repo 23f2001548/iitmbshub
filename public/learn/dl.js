@@ -166,7 +166,8 @@ b:[
 ["1990s",["Networks are slow and need more data. SVMs and forests win","Networks slow aur data kam. SVM aur forests jeet gaye"],["The second winter","Doosra winter"]],
 ["2006",["Hinton trains deep networks layer by layer. The name deep learning sticks","Hinton ne deep networks ko layer by layer train kiya. Deep learning naam chal pada"],["Interest returns","Dilchaspi laut aayi"]],
 ["2012",["AlexNet wins the ImageNet contest by a huge margin, on two gaming GPUs","AlexNet ne ImageNet contest bade farak se jeeta, do gaming GPUs par"],["Everybody switches","Sab iski taraf aa gaye"]]]},
-["The lesson of this story: twice the field was declared dead, and twice the reason was missing data and missing computers, not a wrong idea.","Is kahaani ki seekh: field do baar mar gayi maani gayi, aur dono baar wajah data aur computer ki kami thi, galat idea nahi."]
+["The lesson of this story: twice the field was declared dead, and twice the reason was missing data and missing computers, not a wrong idea.","Is kahaani ki seekh: field do baar mar gayi maani gayi, aur dono baar wajah data aur computer ki kami thi, galat idea nahi."],
+["<b>And the computers?</b> A normal processor (<b>CPU</b>) does a few hard things one after the other. A graphics card (<b>GPU</b>) does thousands of easy multiplications at once, which is exactly what a network needs; NVIDIA's CUDA (2007) opened it for everybody. Google's <b>TPU</b> (2016) is built for nothing else. FPGAs are chips you can rewire for one job, and NPUs are the small helpers in today's phones.","<b>Aur computers?</b> Normal processor (<b>CPU</b>) kuch mushkil kaam ek ke baad ek karta hai. Graphics card (<b>GPU</b>) hazaaron aasan guna ek saath karta hai, network ko yahi chahiye; NVIDIA ke CUDA (2007) ne ise sabke liye khola. Google ka <b>TPU</b> (2016) sirf isi kaam ke liye bana hai. FPGA aise chips hain jinhe ek kaam ke liye dobara wire kar sakte ho, aur NPU aaj ke phones ke chhote helpers hain."]
 ]},
 {h:["Where you meet it every day","Roz kahan milta hai"],p:[
 ["<ul><li><b>Seeing:</b> face unlock, Google Lens, reading X-rays, self-driving cars.</li><li><b>Text:</b> translation, spam filters, chat assistants.</li><li><b>Sound:</b> voice typing, removing noise in calls.</li><li><b>Making new things:</b> pictures from a sentence, colouring old black and white photos, sharper versions of blurry photos.</li><li><b>Games:</b> AlphaGo beat world champion Lee Sedol 4 to 1 in 2016.</li></ul>","<ul><li><b>Dekhna:</b> face unlock, Google Lens, X-ray padhna, self-driving cars.</li><li><b>Text:</b> translation, spam filter, chat assistants.</li><li><b>Awaaz:</b> voice typing, call mein noise hatana.</li><li><b>Nayi cheezein banana:</b> sentence se picture, purani black and white photos mein rang, dhundhli photo saaf.</li><li><b>Games:</b> 2016 mein AlphaGo ne world champion Lee Sedol ko 4-1 se haraya.</li></ul>"],
@@ -533,7 +534,14 @@ b:[
 ["history = model.fit(X_train, y_train, epochs=30, batch_size=50, validation_split=0.2, verbose=0)","",""],
 ["says_leave = (model.predict(X_test, verbose=0) > 0.5).astype(int)","",""],
 ["print(\"accuracy\", accuracy_score(y_test, says_leave), \" leavers caught\", round(recall_score(y_test, says_leave), 2))","",""]],out:"accuracy 0.8555  leavers caught 0.44"},
-["Better: 85.6%, and 44% of the leavers found. Still more than half are missed. The bank could lower the limit from 0.5 to 0.3 and catch more, at the price of calling some happy customers. That is a business choice, not a maths choice.","Behtar: 85.6%, aur 44% jaane wale mile. Aadhe se zyada phir bhi chhoot gaye. Bank limit 0.5 se 0.3 karke aur pakad sakta hai, keemat: kuch khush customers ko bhi call. Yeh business ka faisla hai, maths ka nahi."]
+["Better: 85.6%, and 44% of the leavers found. Still more than half are missed. The bank could lower the limit from 0.5 to 0.3 and catch more, at the price of calling some happy customers. That is a business choice, not a maths choice.","Behtar: 85.6%, aur 44% jaane wale mile. Aadhe se zyada phir bhi chhoot gaye. Bank limit 0.5 se 0.3 karke aur pakad sakta hai, keemat: kuch khush customers ko bhi call. Yeh business ka faisla hai, maths ka nahi."],
+["Let us test exactly that. A ~confusion matrix~ counts all four cases: rows are the truth, columns are what the model says.","Yahi test karte hain. ~Confusion matrix~ chaaron cases ginta hai: rows sach hain, columns model ka jawab."],
+{code:["churn.py, two limits","churn.py, do limits"],rows:[["from sklearn.metrics import confusion_matrix","",""],
+["chance = model.predict(X_test, verbose=0).ravel()","",""],
+["for limit in (0.5, 0.3):","",""],
+["    print(\"limit\", limit)","",""],
+["    print(confusion_matrix(y_test, chance > limit))","rows: truth (stays, leaves), columns: what the model says","rows: sach (rukega, jaayega), columns: model kya kehta hai"]],out:"limit 0.5\n[[1530   63]\n [ 226  181]]\nlimit 0.3\n[[1419  174]\n [ 156  251]]"},
+["Read the lower row, the 407 people who really left. With 0.5 we find 181 of them, with 0.3 we find <b>251</b>. The price stands in the upper row: 174 happy customers get a call instead of 63. Accuracy falls a little, to 83.5%, and still the bank may prefer it. Another way is <code>class_weight={0: 1, 1: 4}</code> in <code>fit</code>: then one missed leaver hurts as much as four others.","Neeche wali row padho, 407 log jo sach mein gaye. 0.5 par 181 mile, 0.3 par <b>251</b>. Keemat upar wali row mein: 63 ki jagah 174 khush customers ko call. Accuracy thodi giri, 83.5%, phir bhi bank ko yahi pasand aa sakta hai. Doosra tareeka: <code>fit</code> mein <code>class_weight={0: 1, 1: 4}</code>: tab ek chhoota hua customer chaar jitna dard deta hai."]
 ]}],
 mis:[["Fitting the scaler on all data. The test customers then leak into the training. Use <code>fit_transform</code> on train, only <code>transform</code> on test.","Scaler ko poore data par fit karna. Test customers training mein leak ho jaate hain. Train par <code>fit_transform</code>, test par sirf <code>transform</code>."],["Celebrating accuracy on unbalanced data. Always compare with the lazy model.","Unbalanced data par accuracy ka jashn. Hamesha aalsi model se compare karo."]],
 tasks:[
@@ -714,7 +722,8 @@ b:[
 [["A number","Ek number"],"Dense(1, linear)",["mse, or huber with outliers","mse, outliers ho to huber"]],
 [["Yes or no","Haan ya na"],"Dense(1, sigmoid)","binary_crossentropy"],
 [["One of n classes, labels 0, 1, 2 …","n mein se ek class, labels 0, 1, 2 …"],"Dense(n, softmax)","sparse_categorical_crossentropy"],
-[["One of n classes, labels as 0/1 lists","n mein se ek class, labels 0/1 list"],"Dense(n, softmax)","categorical_crossentropy"]]}
+[["One of n classes, labels as 0/1 lists","n mein se ek class, labels 0/1 list"],"Dense(n, softmax)","categorical_crossentropy"]]},
+["Three more names you will meet later. <b>KL divergence</b> measures how different two distributions are; variational autoencoders need it. <b>Focal loss</b> is a cross-entropy that cares more about hard, rare cases, for example small objects in a photo. <b>Triplet loss</b> pulls photos of the same face together and pushes other faces away.","Teen aur naam jo aage milenge. <b>KL divergence</b> naapta hai ki do distributions kitni alag hain; variational autoencoders ko chahiye. <b>Focal loss</b> aisa cross-entropy hai jo mushkil aur rare cases par zyada dhyaan deta hai, jaise photo mein chhoti cheezein. <b>Triplet loss</b> ek hi chehre ki photos ko paas kheenchta hai aur doosre chehron ko door dhakelta hai."]
 ]}],
 mis:[["Training a classifier with MSE. When it is confidently wrong, the sigmoid is flat and MSE gives almost no slope. Cross-entropy pushes hard exactly then.","Classifier ko MSE se train karna. Yakeen se galat ho to sigmoid sapaat aur MSE ka slope lagbhag zero. Cross-entropy usi waqt zor se dhakelta hai."],["Throwing outliers away without a look. In fraud detection the outliers are what you are looking for.","Outliers ko bina dekhe phenkna. Fraud detection mein outliers hi to dhoondhne hain."]],
 tasks:[
@@ -865,7 +874,27 @@ b:[
 ["        ours.backward(y, lr=0.001)","",""],
 ["print(\"Keras\", model.get_weights()[0].astype(float).round(4).tolist())","",""],
 ["print(\"ours \", ours.W1.round(4).tolist())","",""]],out:"Keras [[0.272, 0.272], [0.3927, 0.3927]]\nours  [[0.272, 0.272], [0.3927, 0.3927]]"},
-["The same to four decimals. There is no magic left inside <code>fit</code>: it does what you just wrote, faster and for any size.","Chaar decimals tak same. <code>fit</code> ke andar ab koi jaadu nahi bacha: wahi karta hai jo aapne likha, bas tez aur har size ke liye."]
+["The same to four decimals. There is no magic left inside <code>fit</code>: it does what you just wrote, faster and for any size.","Chaar decimals tak same. <code>fit</code> ke andar ab koi jaadu nahi bacha: wahi karta hai jo aapne likha, bas tez aur har size ke liye."],
+["You have no Keras at hand to compare with? There is an older trick, ~gradient checking~: push one weight a tiny bit up and down, and see how much the loss moves. That is the slope, without any formula.","Compare karne ko Keras nahi hai? Purani trick hai, ~gradient checking~: ek weight ko zara sa upar aur neeche hilao, aur dekho loss kitna hila. Yahi slope hai, bina kisi formula ke."],
+{code:["gradcheck.py","gradcheck.py"],rows:[["import numpy as np","",""],
+["x, y = np.array([0.8, -1.5]), 1","one student, answer yes","ek student, jawab haan"],
+["w = np.array([0.4, 0.3])","",""],
+["","",""],
+["def loss(w):","",""],
+["    p = 1 / (1 + np.exp(-(w @ x)))","one sigmoid neuron","ek sigmoid neuron"],
+["    return -np.log(p)","",""],
+["","",""],
+["p = 1 / (1 + np.exp(-(w @ x)))","",""],
+["formula = (p - y) * x","the slope from the chain rule","chain rule se slope"],
+["","",""],
+["h = 1e-5","",""],
+["wiggle = []","",""],
+["for i in range(2):","",""],
+["    step = np.zeros(2); step[i] = h","",""],
+["    wiggle.append((loss(w + step) - loss(w - step)) / (2 * h))","push one weight a little both ways","ek weight ko dono taraf zara sa hilao"],
+["print(\"formula\", formula.round(6))","",""],
+["print(\"wiggle \", np.round(wiggle, 6))","",""]],out:"formula [-0.425963  0.798681]\nwiggle  [-0.425963  0.798681]"},
+["The same again. Why not always do it this way? Because it needs two forward passes for every single weight. With a million weights that is two million passes for one step; backpropagation needs one pass forward and one back. So use it only to test your own code.","Phir se same. Hamesha aise kyun nahi? Kyunki har ek weight ke liye do forward pass chahiye. Das lakh weights par ek step ke bees lakh pass; backpropagation ko ek aage aur ek peeche. Isliye sirf apna code test karne ke liye."]
 ]}],
 mis:[["Forgetting to save the values of the forward pass. Backward needs x and A1.","Forward pass ki values save na karna. Backward ko x aur A1 chahiye."],["Starting all weights with the same number, as we do here for easy checking. Then both hidden neurons stay twins forever. Real networks start random.","Saare weights same number se shuru karna, jaise yahan check karne ke liye. Tab dono hidden neurons hamesha judwa rahte hain. Asli networks random shuru hote hain."]],
 tasks:[
@@ -1094,6 +1123,35 @@ b:[
 ["print(\"stopped at epoch\", len(h[\"loss\"]), \" best epoch\", stop.best_epoch + 1, \" new points loss %.3f\" % min(h[\"val_loss\"]))","",""]],out:"full run  : train loss 0.138, new points loss 1.157\nstopped at epoch 56  best epoch 36  new points loss 0.266"},
 ["600 epochs gave 1.157 on new points. Early stopping quit at epoch 56, went back to epoch 36, and got 0.266. Four times better, in a tenth of the time.","600 epochs ne naye points par 1.157 diya. Early stopping epoch 56 par ruka, epoch 36 par lauta, 0.266 mila. Chaar guna behtar, dasvein hisse time mein."],
 ["What is ~patience~ for? The validation loss wobbles. Without patience, one unlucky epoch would end everything. With 20, it waits for 20 epochs without a new best before giving up.","~Patience~ kis liye? Validation loss hilta rehta hai. Bina patience ek kharab epoch sab khatam kar dega. 20 ho to 20 epochs bina naye best ke intezaar karta hai."]
+]},
+{h:["Keep the best model, and use it next week","Best model rakho, aur agle hafte use karo"],p:[
+["A long training can crash in hour nine. And when the program ends, the network in memory is gone. Keras has small helpers for this, called ~callbacks~. They are called after every epoch.","Lambi training nauve ghante mein crash ho sakti hai. Aur program khatam to memory wala network bhi gaya. Iske liye Keras ke chhote helpers hain, ~callbacks~. Har epoch ke baad bulaye jaate hain."],
+{code:["keep.py, three helpers","keep.py, teen helpers"],rows:[["import keras","",""],
+["from keras.callbacks import EarlyStopping, ModelCheckpoint, ReduceLROnPlateau","",""],
+["from keras.layers import Input, Dense","",""],
+["from sklearn.datasets import make_moons","",""],
+["from sklearn.model_selection import train_test_split","",""],
+["X, y = make_moons(1000, noise=0.25, random_state=1)","",""],
+["X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=2)","",""],
+["","",""],
+["keras.utils.set_random_seed(3)","",""],
+["model = keras.Sequential([Input((2,)), Dense(32, activation=\"relu\"), Dense(32, activation=\"relu\"), Dense(1, activation=\"sigmoid\")])","",""],
+["model.compile(optimizer=keras.optimizers.Adam(0.01), loss=\"binary_crossentropy\", metrics=[\"accuracy\"])","",""],
+["","",""],
+["helpers = [","",""],
+["    ModelCheckpoint(\"best.keras\", monitor=\"val_loss\", save_best_only=True),","write a file at every new best","har naye best par file likho"],
+["    ReduceLROnPlateau(monitor=\"val_loss\", factor=0.5, patience=5),","no progress for 5 epochs: half the learning rate","5 epochs sudhaar nahi: learning rate aadha"],
+["    EarlyStopping(monitor=\"val_loss\", patience=15),","",""],
+["]","",""],
+["h = model.fit(X_train, y_train, validation_split=0.2, epochs=200, callbacks=helpers, verbose=0).history","",""],
+["print(\"epochs\", len(h[\"loss\"]), \" best val_loss %.3f\" % min(h[\"val_loss\"]), \" last val_loss %.3f\" % h[\"val_loss\"][-1])","",""],
+["print(\"learning rate: first\", round(h[\"learning_rate\"][0], 6), \" last\", round(h[\"learning_rate\"][-1], 6))","",""]],out:"epochs 38  best val_loss 0.167  last val_loss 0.179\nlearning rate: first 0.01  last 0.00125"},
+{code:["keep.py, open it again","keep.py, dobara kholo"],rows:[["from keras.models import load_model","",""],
+["best = load_model(\"best.keras\")","next week, in another program","agle hafte, doosre program mein"],
+["print(\"best model on test data\", round(best.evaluate(X_test, y_test, verbose=0)[1], 3))","",""],
+["print(best.predict(X_test[:3], verbose=0).round(3).ravel(), y_test[:3])","",""]],out:"best model on test data 0.917\n[0.981 0.963 0.015] [1 1 0]"},
+["The file holds the layers, the weights and the optimizer. Save your scaler as well (<code>joblib.dump</code>), or the new customer arrives in the wrong units. To show the model to others, <b>Streamlit</b> turns a short Python file into a small web page with input boxes.","File mein layers, weights aur optimizer sab hain. Scaler bhi save karo (<code>joblib.dump</code>), warna naya customer galat units mein aayega. Doosron ko dikhane ke liye <b>Streamlit</b> chhoti Python file ko input boxes wala chhota web page bana deta hai."],
+{table:[[["Helper","Helper"],["What it does","Kya karta hai"]],["ModelCheckpoint",["Writes the model to a file, for example at each new best","Model ko file mein likhta hai, jaise har naye best par"]],["EarlyStopping",["Ends the training when nothing gets better","Sudhaar ruke to training band"]],["ReduceLROnPlateau",["Lowers the learning rate when progress stops","Sudhaar ruke to learning rate ghatata hai"]],["LearningRateScheduler",["Follows your own plan: lower it every 10 epochs (step decay), slowly along a curve (cosine), or up and down (cyclic)","Aapka plan follow karta hai: har 10 epochs par ghatao (step decay), curve par dheere (cosine), ya upar-neeche (cyclic)"]],["TensorBoard",["Writes logs; <code>tensorboard --logdir logs</code> shows live curves in the browser","Logs likhta hai; <code>tensorboard --logdir logs</code> browser mein live curves dikhata hai"]]]}
 ]}],
 mis:[["Forgetting <code>restore_best_weights=True</code>. Then you keep the weights of the last epoch, 20 epochs past the best.","<code>restore_best_weights=True</code> bhoolna. Tab aakhri epoch ke weights milte hain, best se 20 epochs aage."],["Watching the training loss. It nearly always keeps falling. Watch <code>val_loss</code>.","Training loss dekhna. Woh lagbhag hamesha girta hai. <code>val_loss</code> dekho."]],
 tasks:[
@@ -1192,6 +1250,7 @@ b:[
 ["print(\"training:\", np.array(layer(np.ones((1, 8)), training=True)))","",""],
 ["print(\"using it:\", np.array(layer(np.ones((1, 8)), training=False)))","",""]],out:"training: [[2. 0. 0. 2. 2. 0. 2. 2.]]\nusing it: [[1. 1. 1. 1. 1. 1. 1. 1.]]"},
 ["When you use the model, dropout is off by itself. You change nothing.","Model use karte waqt dropout khud band ho jaata hai. Aapko kuch nahi badalna."],
+["<b>Another way to see it: a team.</b> In every step a different, smaller network is trained, because other neurons are missing. In the end all of them vote together. That is the idea of a random forest (an ensemble of many trees), for the price of one network.","<b>Ek aur nazariya: team.</b> Har step mein ek alag, chhota network train hota hai, kyunki alag neurons gayab hain. Ant mein sab milkar vote karte hain. Yahi random forest ka idea hai (kai trees ka ensemble), ek network ki keemat mein."],
 ["Good values: 0.2 to 0.5 for dense layers, 0.2 to 0.3 for recurrent ones, and up to 0.5 for the dense end of a CNN. Start after the last hidden layer. Never on the output layer.","Achhi values: dense layers 0.2 se 0.5, recurrent 0.2 se 0.3, CNN ke dense hisse mein 0.5 tak. Aakhri hidden layer ke baad se shuru karo. Output layer par kabhi nahi."]
 ]}],
 mis:[["Adding dropout to a model that underfits. It needs more freedom, not less.","Underfit model par dropout lagana. Use zyada aazaadi chahiye, kam nahi."],["Wondering why training accuracy is lower than validation. With dropout this is normal: training is measured with neurons switched off.","Hairaan hona ki training accuracy validation se kam kyun. Dropout mein normal hai: training band neurons ke saath naapi jaati hai."]],
@@ -1472,7 +1531,8 @@ b:[
 ["    print(f\"{name:7} batch norm: after 10 epochs {val[name][9]:.2f}, after 60 epochs {val[name][-1]:.2f}\")","",""]],out:"without batch norm: after 10 epochs 0.55, after 60 epochs 0.53\nwith    batch norm: after 10 epochs 0.56, after 60 epochs 0.99"},
 ["53% against 99%. (Notice that after 10 epochs there was no difference yet.) Be fair, though: scaling the inputs first would also have rescued the plain network.","53% banaam 99%. (Dhyaan do, 10 epochs ke baad koi farak nahi tha.) Imaandaari se: pehle inputs scale karte to plain network bhi bach jaata."],
 ["What you get in general: higher learning rates, less fuss about starting weights, faster training, and a small regularizing effect, because each batch brings slightly different averages.","Aam faayde: bada learning rate, shuruaati weights ki kam chinta, tez training, aur thoda regularization, kyunki har batch ke averages thode alag hote hain."],
-{note:["Before or after the activation? The paper put it before, many people put it after, and both work. For batches smaller than about 16 the averages get shaky. Then, and in transformers, use layer normalization (coming in the transformer part).","Activation se pehle ya baad? Paper ne pehle rakha, kai log baad mein, dono chalte hain. 16 se chhote batch mein averages hilne lagte hain. Tab, aur transformers mein, layer normalization (transformer wale hisse mein)."]}
+{note:["Before or after the activation? The paper put it before, many people put it after, and both work. For batches smaller than about 16 the averages get shaky. Then, and in transformers, use layer normalization (coming in the transformer part).","Activation se pehle ya baad? Paper ne pehle rakha, kai log baad mein, dono chalte hain. 16 se chhote batch mein averages hilne lagte hain. Tab, aur transformers mein, layer normalization (transformer wale hisse mein)."]},
+{table:[[["Name","Naam"],["Averages over","Average kis par"],["Used for","Kahan"]],["Batch norm",["all rows of the batch, for one neuron","batch ki saari rows, ek neuron ke liye"],["CNNs, dense networks","CNN, dense networks"]],["Layer norm",["all neurons, for one row","saare neurons, ek row ke liye"],["RNNs, transformers","RNN, transformers"]],["Instance norm",["one map of one photo","ek photo ka ek map"],["style transfer","style transfer"]],["Group norm",["a few maps of one photo","ek photo ke kuch maps"],["photos in tiny batches","bahut chhote batch ki photos"]]]}
 ]}],
 mis:[["Using it with batch size 1 or 2. The averages are then pure noise.","Batch size 1 ya 2 ke saath use karna. Averages tab sirf noise hain."],["Expecting it to replace input scaling. Do both.","Sochna ki input scaling ki zaroorat nahi. Dono karo."]],
 tasks:[
@@ -1490,6 +1550,9 @@ goal:["Give gradient descent a memory, so that it stops zigzagging.","Gradient d
 b:[
 {h:["What bothers plain gradient descent","Plain gradient descent ki dikkat"],p:[
 ["An ~optimizer~ is the rule that turns slopes into new weights. The simplest one has five troubles: the right learning rate is hard to guess, one plan for lowering it does not fit all data, all weights share the same rate, it can stop in a small hollow (local minimum), and it crawls on flat places (~saddle point~, where it goes up one way and down the other).","~Optimizer~ woh rule hai jo slopes ko naye weights banata hai. Sabse simple wale ki paanch mushkilein: sahi learning rate andaza lagana mushkil, use ghatane ka ek plan har data par nahi chalta, saare weights ka rate same, chhote gaddhe (local minimum) mein ruk sakta hai, aur sapaat jagah rengta hai (~saddle point~, ek taraf upar, doosri taraf neeche)."],
+["Think of the loss as a landscape, and of training as walking down in fog. Linear regression has a <b>convex</b> landscape: one bowl, so every way down ends at the best place. A network with hidden layers is <b>non-convex</b>: hills, hollows and flat plains.","Loss ko pahaadi ilaaka samjho, aur training ko kohre mein neeche utarna. Linear regression ka ilaaka <b>convex</b> hai: ek katora, har raasta sabse achhi jagah tak. Hidden layers wala network <b>non-convex</b> hai: pahaad, gaddhe, aur sapaat maidaan."],
+{fig:(b,F)=>{const f=x=>.12*x*x+1.2*Math.sin(1.9*x)+1.8,g=x=>.28*x*x+.4,o={w:380,h:240,x:[-4,4],y:[0,5.2],xt:[],yt:[],xl:"w",yl:"loss"},P=(t,q,pts)=>`<div style="flex:1;min-width:230px"><p style="margin:0 0 6px">${t}</p>${F.plot({...o,alt:t,lines:[{d:line(q,-4,4,90),s:1}],pts})}</div>`;return side(P(b(["Convex: one lowest point","Convex: ek hi sabse neeche"]),g,[{x:0,y:.4,s:3,r:7}]),P(b(["Non-convex: several hollows","Non-convex: kai gaddhe"]),f,[{x:-.78,y:f(-.78),s:3,r:7},{x:2.35,y:f(2.35),s:2,r:7}]))+F.legend([[b(["lowest of all (global minimum)","sabse neeche (global minimum)"]),3],[b(["only a hollow (local minimum)","sirf ek gaddha (local minimum)"]),2]])},cap:["Seen from the side. Seen from above, with rings for equal height, it is called a contour plot","Side se dekha. Upar se, barabar oonchai ke rings ke saath, ise contour plot kehte hain"]},
+["Good news: in networks with millions of weights, real dead ends are rare. A hollow would have to go up in <i>every</i> direction. Flat plains and saddle points slow you down much more.","Achhi khabar: lakhon weights wale network mein asli dead end kam hote hain. Gaddhe ko <i>har</i> disha mein upar jaana padega. Sapaat maidaan aur saddle points kahin zyada rokte hain."],
 ["The better optimizers use a tool from statistics. Let us look at it first.","Behtar optimizers statistics ka ek tool use karte hain. Pehle use dekhte hain."]
 ]},
 {h:["The tool: a moving average with memory","Tool: memory wala moving average"],p:[
@@ -1685,6 +1748,7 @@ b:[
 {fig:(b,F)=>F.flow([[b(["Photo","Photo"]),b(["a grid","ek grid"])],[b(["Convolution + ReLU","Convolution + ReLU"]),b(["find patterns","patterns dhoondho"])],["Pooling",b(["shrink","chhota karo"])],[b(["Repeat","Dohrao"]),b(["bigger patterns","bade patterns"])],["Flatten + Dense",b(["decide","faisla"])]],1),cap:["A convolutional neural network","Convolutional neural network"]},
 {like:[["a detective with a magnifying glass","magnifying glass wala jasoos"],["He does not stare at the whole room at once. He moves his glass over it, piece by piece, always looking for the same things: a hair, a scratch. Then he steps back and joins the clues into a story.","Poora kamra ek saath nahi ghoorta. Glass ko tukde tukde par le jaata hai, hamesha wahi cheezein dhoondhta hua: baal, kharonch. Phir peeche hatkar suraag jodkar kahaani banata hai."]]},
 ["The magnifying glass is small, so few weights. It is the <i>same</i> glass everywhere (~weight sharing~), so a cat is found on the left and on the right.","Glass chhota hai, isliye kam weights. Har jagah <i>wahi</i> glass (~weight sharing~), isliye billi left mein ho ya right, mil jaati hai."],
+["Books call these two ideas <b>parameter sharing</b> and <b>translation invariance</b>: move the cat, and the answer stays the same. The second one comes from the sharing together with the shrinking (pooling).","Books mein in do ideas ke naam <b>parameter sharing</b> aur <b>translation invariance</b> hain: billi ko khiskao, jawab wahi. Doosra sharing aur chhota karne (pooling) dono se milkar aata hai."],
 ["What people build with it: classification (what is it?), localization (where?), detection (all things and where), segmentation (which pixel belongs to what), face recognition, sharpening and colouring old photos, reading body poses.","Isse kya bante hain: classification (kya hai?), localization (kahan?), detection (sab cheezein aur kahan), segmentation (kaunsa pixel kiska), face recognition, purani photos saaf aur rangeen, body pose padhna."]
 ]}],
 mis:[["Thinking CNNs are only for photos. Anything with neighbours works: sound (as a picture of frequencies), sensor data, even text.","Sochna ki CNN sirf photos ke liye. Jahan padosi matlab rakhte hon wahan chalta hai: awaaz (frequency ki picture), sensor data, text bhi."],["Using a CNN on a customer table. Column 3 and column 4 are not neighbours in any useful sense.","Customer table par CNN. Column 3 aur 4 ka padosi hona koi matlab nahi rakhta."]],
@@ -1725,7 +1789,7 @@ b:[
 ["Turn this filter by 90 degrees and it finds vertical edges. In old image programs people designed such filters by hand. In a CNN the nine numbers are <b>weights</b>: they start random and are learned.","Is filter ko 90 degree ghumao to vertical kinaare. Purane image programs mein log haath se filters banate the. CNN mein yeh nau numbers <b>weights</b> hain: random shuru, phir seekhe jaate hain."]
 ]},
 {h:["Colour, and many filters","Colour, aur kai filters"],p:[
-["On a colour photo the filter is 3 × 3 × 3: one slice for each colour. All 27 products are added into <i>one</i> number, so one filter always gives one flat feature map.","Colour photo par filter 3 × 3 × 3: har rang ka ek slice. Saare 27 products <i>ek</i> number mein judte hain, isliye ek filter hamesha ek sapaat feature map deta hai."],
+["On a colour photo the filter is 3 × 3 × 3: one slice for each colour. All 27 products are added into <i>one</i> number, so one filter always gives one flat feature map. (Red, green, blue is written <b>RGB</b>; OpenCV loads them the other way round, BGR.)","Colour photo par filter 3 × 3 × 3: har rang ka ek slice. Saare 27 products <i>ek</i> number mein judte hain, isliye ek filter hamesha ek sapaat feature map deta hai. (Red, green, blue ko <b>RGB</b> likhte hain; OpenCV ulta load karta hai, BGR.)"],
 ["Ten filters give ten maps, stacked. Those ten are the channels for the next layer.","Das filters das maps dete hain, ek ke upar ek. Yahi das agli layer ke channels."],
 {code:["conv.py, ten filters on a colour photo","conv.py, colour photo par das filters"],rows:[["import keras","",""],
 ["layer = keras.layers.Conv2D(10, kernel_size=3)","10 filters on a colour photo","colour photo par 10 filters"],
@@ -1819,6 +1883,11 @@ b:[
 ["    print(f\"{l.name:18}\", f\"{str(tuple(l.output.shape[1:])):14}\", l.count_params())","",""]],out:"conv2d             (26, 26, 32)   320\nmax_pooling2d      (13, 13, 32)   0\nconv2d_1           (11, 11, 32)   9248\nmax_pooling2d_1    (5, 5, 32)     0\nflatten            (800,)         0\ndense              (128,)         102528\ndense_1            (10,)          1290"},
 ["Pooling has 0 parameters: nothing to learn, very fast. The usual rhythm is convolution, ReLU, pooling, and then more filters as the map gets smaller.","Pooling ke 0 parameters: kuch seekhna nahi, bahut tez. Aam rhythm: convolution, ReLU, pooling, aur map chhota hone par zyada filters."],
 ["The price: exact positions are lost. For \"which pixel belongs to the road?\" that is bad, and such networks use little or no pooling. <b>Global average pooling</b> goes to the other extreme: a whole map becomes one number. Modern networks use it instead of Flatten, which saves a huge dense layer.","Keemat: sahi position kho jaati hai. \"Kaunsa pixel sadak ka hai?\" ke liye bura, aise networks pooling kam ya bilkul nahi karte. <b>Global average pooling</b> doosra chhor: poora map ek number. Modern networks Flatten ki jagah ise lete hain, badi dense layer bachti hai."]
+]},
+{h:["How much of the photo does one number see?","Ek number photo ka kitna hissa dekhta hai?"],p:[
+["One number after a 3 × 3 filter has seen 3 × 3 pixels. A number in the next layer looks at 3 × 3 of <i>those</i>, so it has seen 5 × 5. This patch is its ~receptive field~, and pooling makes it grow much faster:","3 × 3 filter ke baad ek number ne 3 × 3 pixels dekhe. Agli layer ka number <i>unmein se</i> 3 × 3 dekhta hai, to usne 5 × 5 dekhe. Yeh hissa uska ~receptive field~ hai, aur pooling ise bahut tez badhati hai:"],
+{fig:(b,F)=>F.bars([["Conv 3 × 3",3,1],["Conv 3 × 3",5,1],["Pool 2 × 2",6,2],["Conv 3 × 3",10,1],["Conv 3 × 3",14,1],["Pool 2 × 2",16,2],["Conv 3 × 3",24,1]],{max:28,lw:92,fmt:v=>v+" × "+v}),cap:["Pixels of the photo behind one number, layer by layer","Ek number ke peeche photo ke pixels, layer dar layer"]},
+{like:[["reading through a straw","straw se padhna"],["The first layers look at the page through a straw: they see a stroke, not a word. Deeper layers see words, then lines. That is why early layers know edges and only the late ones know a cat.","Pehli layers page ko straw se dekhti hain: ek lakeer dikhti hai, shabd nahi. Gehri layers shabd dekhti hain, phir lines. Isliye shuru ki layers kinaare jaanti hain aur sirf aakhri wali billi."]]}
 ]}],
 mis:[["Pooling after every single convolution in a deep net. The map is gone after five or six times.","Deep net mein har convolution ke baad pooling. Paanch-chhe baar mein map khatam."],["Thinking that pooling reduces the number of channels. Only height and width shrink.","Sochna ki pooling channels ghatata hai. Sirf height aur width."]],
 tasks:[
@@ -2220,7 +2289,7 @@ b:[
 {table:[[["Shape","Shape"],["Example","Example"]],
 [["Many to one","Many to one"],["Sentiment, star rating from a review","Sentiment, review se star rating"]],
 [["One to many","One to many"],["Photo caption, music from a first note","Photo caption, ek note se music"]],
-[["Many to many, same length","Many to many, same length"],["Part of speech, finding names in a text","Part of speech, text mein naam dhoondhna"]],
+[["Many to many, same length","Many to many, same length"],["Word types (POS tagging), names of people and places in a text (NER)","Shabd ka type (POS tagging), text mein logon aur jagah ke naam (NER)"]],
 [["Many to many, other length","Many to many, alag length"],["Translation, summaries, chatbots","Translation, summary, chatbot"]]]},
 {note:["Where you meet it: Gmail finishes your sentence, the keyboard suggests the next word, Google Translate, voice assistants, forecasts of sales. Most of these started with RNNs and use transformers today.","Kahan milta hai: Gmail sentence poora karta hai, keyboard agla shabd deta hai, Google Translate, voice assistants, sales forecast. Zyadatar RNN se shuru hue, aaj transformer use karte hain."]}
 ]}],
@@ -2304,7 +2373,8 @@ b:[
 {like:[["a map of the city","shehar ka map"],["House numbers say nothing about who lives near whom. Coordinates on a map do. The embedding moves every word to a good place on the map while training.","Ghar ke number se pata nahi chalta kaun kiske paas rehta hai. Map ke coordinates se chalta hai. Training mein embedding har shabd ko map par achhi jagah le jaata hai."]]},
 {code:["sentiment.py, an embedding table","sentiment.py, embedding table"],rows:[["emb = keras.layers.Embedding(len(word_index) + 1, 2)","a table: 2 numbers for each word","ek table: har shabd ke 2 numbers"],
 ["print(keras.ops.convert_to_numpy(emb(np.array([[1, 2]]))).round(3), emb.count_params())","",""]],out:"[[[-0.04  -0.022]\n  [-0.046  0.034]]] 30"},
-["At first the numbers are random, and training sorts them. Compared with one-hot: 32 numbers instead of 5,000, no zeros, and meaning inside. More about this in the <a href=\"/learn/nlp.html\">NLP course</a>.","Pehle numbers random hain, training unhe jamaati hai. One-hot se compare: 5,000 ki jagah 32 numbers, zeros nahi, aur matlab andar. Zyada <a href=\"/learn/nlp.html\">NLP course</a> mein."]
+["At first the numbers are random, and training sorts them. Compared with one-hot: 32 numbers instead of 5,000, no zeros, and meaning inside. More about this in the <a href=\"/learn/nlp.html\">NLP course</a>.","Pehle numbers random hain, training unhe jamaati hai. One-hot se compare: 5,000 ki jagah 32 numbers, zeros nahi, aur matlab andar. Zyada <a href=\"/learn/nlp.html\">NLP course</a> mein."],
+["Little text of your own? Load a ready table that was learned from billions of words, such as <b>Word2Vec</b> or <b>GloVe</b>, and freeze it. That is transfer learning for words.","Apna text kam hai? Billions shabdon se seekhi hui ready table load karo, jaise <b>Word2Vec</b> ya <b>GloVe</b>, aur freeze karo. Yeh shabdon ke liye transfer learning hai."]
 ]},
 {h:["25,000 real reviews","25,000 asli reviews"],p:[
 {code:["sentiment.py, IMDB reviews","sentiment.py, IMDB reviews"],rows:[["(X, y), (X_test, y_test) = keras.datasets.imdb.load_data(num_words=5000)","25,000 film reviews, words already as numbers","25,000 film reviews, shabd pehle se numbers mein"],
@@ -2763,7 +2833,7 @@ b:[
 ]},
 {h:["Three small steps","Teen chhote step"],p:[
 {math:"1. score    e = how well does the decoder's memory s fit h ?\n2. share    a = softmax(e)      they add to 1\n3. context  c = a₁h₁ + a₂h₂ + a₃h₃ + …"},
-["The shares a are called ~attention weights~. How to get the score? There are two famous answers:","Yeh hisse a ~attention weights~ kehlate hain. Score kaise nikle? Do mashhoor jawab:"],
+["The shares a are called ~attention weights~. The scores e are also called <b>alignment scores</b>, because they show which input word belongs to which output word. How to get the score? There are two famous answers:","Yeh hisse a ~attention weights~ kehlate hain. Scores e ko <b>alignment scores</b> bhi kehte hain, kyunki dikhate hain kaunsa input shabd kis output shabd ka hai. Score kaise nikle? Do mashhoor jawab:"],
 {table:[["","Bahdanau (2015)","Luong (2015)"],
 [["Score","Score"],["a small neural network looks at s and h: v · tanh(W[s, h])","chhota neural network s aur h dekhta hai: v · tanh(W[s, h])"],["just a dot product: s · h","bas dot product: s · h"]],
 [["Which decoder memory?","Decoder ki kaunsi memory?"],["the one before this step","is step se pehle ki"],["the one of this step","is step ki"]],
@@ -3430,7 +3500,7 @@ const WORDS={
 "region proposals":["Places in a photo that may contain something.","Photo ki jagahein jahan kuch ho sakta hai."],
 "regression":["Predicting a number, such as a price.","Number predict karna, jaise price."],
 "representation learning":["The network finds the useful features by itself.","Network kaam ke features khud dhoondhta hai."],
-"residual connection":["A shortcut that adds the input of a block to its output.","Shortcut jo block ka input uske output mein jodta hai."],
+"residual connection":["A shortcut that adds the input of a block to its output. Also called skip connection.","Shortcut jo block ka input uske output mein jodta hai. Skip connection bhi kehte hain."],"confusion matrix":["A table of truth against answer, so you see every kind of mistake.","Sach aur jawab ki table, jisse har tarah ki galti dikhe."],"callbacks":["Small helpers that Keras calls after every epoch, for example to save the best model.","Chhote helpers jinhe Keras har epoch ke baad bulata hai, jaise best model save karne ko."],"receptive field":["The patch of the photo that one number in a feature map depends on.","Photo ka woh hissa jis par feature map ka ek number depend karta hai."],"gradient checking":["Testing your slopes by pushing each weight a tiny bit and watching the loss.","Slopes ka test: har weight ko zara sa hilao aur loss dekho."],
 "rlhf":["Reinforcement learning from human feedback: people rank answers, the model learns what they prefer.","Reinforcement learning from human feedback: log jawab rank karte hain, model pasand seekhta hai."],
 "saddle point":["A flat place that goes up in one direction and down in another.","Sapaat jagah jo ek disha mein upar, doosri mein neeche jaati hai."],
 "self-attention":["Attention inside one sequence: every word looks at all words of its own sentence.","Ek hi sequence ke andar attention: har shabd apne sentence ke saare shabd dekhta hai."],

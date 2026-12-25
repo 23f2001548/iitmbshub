@@ -50,6 +50,13 @@ export const tracks = [
     progress: { key: 'learn-dl-v1', total: 59 },
   },
   {
+    name: 'Machine Learning',
+    description: 'Every important algorithm from linear regression to XGBoost, on real data. 97 lessons with videos, graphs and live practice.',
+    meta: '97 lessons · English and Hinglish',
+    url: '/learn/ml.html',
+    progress: { key: 'learn-ml-v1', total: 97 },
+  },
+  {
     name: 'Degree Notes',
     description: 'Software Engineering, Software Testing, Deep Learning and SPG notes, with solved PYQs and quick revision.',
     meta: '4 courses · English and Hinglish',

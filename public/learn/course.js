@@ -36,7 +36,7 @@ const F={
   tokens:(a)=>`<div class="tk">${a.map(x=>Array.isArray(x)?`<span class="${x[1]}">${esc(x[0])}</span>`:`<span>${esc(x)}</span>`).join("")}</div>`,
   legend:a=>`<div class="lg">${a.map(([n,s])=>`<span style="--k:var(--s${s})">${esc(n)}</span>`).join("")}</div>`,
   // x-y chart: pts {x,y,l,s,dx,dy,a}, lines {d:[[x,y]],s,dash,l}, arrows {a:[x,y],b:[x,y],s}
-  plot:o=>{const W=innerWidth<600?380:600,H=o.h||360,l=o.yl?58:44,r=18,tp=14,b=o.xl?48:32,X=v=>l+(v-o.x[0])/(o.x[1]-o.x[0])*(W-l-r),Y=v=>H-b-(v-o.y[0])/(o.y[1]-o.y[0])*(H-b-tp),id="m"+Math.random().toString(36).slice(2,7);
+  plot:o=>{const W=o.w||(innerWidth<600?380:600),H=o.h||360,l=o.yl?58:44,r=18,tp=14,b=o.xl?48:32,X=v=>l+(v-o.x[0])/(o.x[1]-o.x[0])*(W-l-r),Y=v=>H-b-(v-o.y[0])/(o.y[1]-o.y[0])*(H-b-tp),id="m"+Math.random().toString(36).slice(2,7);
     const xt=o.xt||[],yt=o.yt||[],c=s=>s?`var(--s${s})`:"var(--soft)";
     return`<svg class="pl" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.alt||"")}"><defs>${[0,1,2,3].map(s=>`<marker id="${id+s}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${c(s)}"/></marker>`).join("")}</defs>`
     +yt.map(v=>`<path d="M${l} ${Y(v)}H${W-r}" stroke="var(--grid)"/><text class="mut" x="${l-8}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join("")

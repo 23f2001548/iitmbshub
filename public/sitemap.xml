@@ -121,6 +121,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://iitm-bs-hub.vercel.app/learn/ml.html</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://iitm-bs-hub.vercel.app/learn</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
