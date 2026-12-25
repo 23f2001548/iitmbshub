@@ -32,6 +32,10 @@ export const routeMeta = {
     title: 'NPTEL Courses Jan–Apr 2027 — IITM BS Hub',
     description: 'How IITM BS students earn credits through SWAYAM NPTEL courses: course lists, joining form details, exam and credit transfer fees for Jan–Apr 2027.',
   },
+  '/learn': {
+    title: 'Learn — IITM BS Hub',
+    description: 'Self-paced tracks: a beginner FastAPI course, and notes for Software Engineering, Software Testing, Deep Learning and SPG, in English and Hinglish.',
+  },
   '/about': {
     title: 'About — IITM BS Hub',
     description: 'What IITM BS Hub is, who builds it, and how you can contribute resources for the IIT Madras BS community.',

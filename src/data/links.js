@@ -34,6 +34,7 @@ export const sections = [
     title: 'Hub Tools',
     blurb: 'Built here — grade math, planning, study.',
     items: [
+      { name: 'Learn', description: 'Learning tracks: a FastAPI course, and Degree Notes for Software Engineering, Testing, Deep Learning and SPG.', icon: GraduationCap, path: '/learn' },
       { name: 'Study Room', description: 'Join a virtual co-working space to study with other IITM BS students via video call.', icon: Video, path: '/study-room' },
       { name: 'Academic Calendar', description: 'View the detailed schedule for the current term and future plans.', icon: CalendarDays, path: '/calendar' },
       { name: 'Grade Predictor', description: 'Estimate your final grades based on current assignments and quiz scores.', icon: Calculator, path: '/grade-predictor' },
@@ -51,8 +52,6 @@ export const sections = [
     title: 'Resources & Notes',
     blurb: 'Community-kept notes, books, and link libraries.',
     items: [
-      { name: 'Degree Notes', description: 'Software Engineering, Software Testing, Deep Learning and SPG notes in English and Hinglish, with solved PYQs and quick revision.', icon: BookOpen, url: 'https://iitmdegreenotes.github.io/' },
-      { name: 'Learn FastAPI', description: '24 beginner lessons in English and Hinglish, with examples, exercises and mini projects.', icon: BookOpen, url: '/learn/fastapi.html' },
       { name: 'AceGrade by OG Leaders', description: 'Your companion in BS Degree. For Foundation and Diploma.', icon: BookOpen, url: 'https://www.acegrade.in/notes' },
       { name: 'Maurya Hub', description: 'General resources for IITM BS Degree. Diploma and Degree.', icon: FileText, url: 'https://mauryahub.onrender.com/resources' },
       { name: 'Courses by Maurya Hub', description: 'Courses taught by legends of the BS degree.', icon: Users, url: 'https://mauryahub.onrender.com/dashboard' },
